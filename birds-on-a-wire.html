@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birds on a wire</title>
+<meta name="claude:search" content="A 28-second animated motion study of five cartoon birds on a wire over a city skyline at sunset. Viewers play, pause, slow down and scrub the animation, and jump between chapters with director's notes on motion design principles such as anticipation, follow-through, timing and holds. A firefly hunt and a cat that scares the birds away give it a short story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1224;--ink:#f7ecdf;--mut:#c9b8cc;--acc:#ff9257;--pan:#251a33;--line:#3b2c4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 clamp(32px,5vw,52px)/1.05 Fredoka,system-ui,sans-serif;margin:8px 0 8px}
+.sub{color:var(--mut);margin:0 0 18px;max-width:68ch;font-size:17px}
+.stage{border-radius:16px;overflow:hidden;background:#10142e;aspect-ratio:16/9}
+.stage svg{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 4px}
+button{font:700 15px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#play{background:var(--acc);color:#2a1206;border-color:var(--acc);min-width:96px}
+.seg{display:flex;gap:4px}
+.seg button{padding:0 12px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scrub{flex:1 1 280px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;min-width:5.5em;text-align:right}
+.wind{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.wind input{width:110px}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;margin-top:32px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+h2{font:600 26px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 4px}
+.hint{color:var(--mut);margin:0 0 14px;font-size:15px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ch{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:none;border:1px solid transparent;font-weight:400;min-height:44px}
+.ch.cur{background:var(--pan);border-color:var(--acc)}
+.ch .t{color:var(--acc);font-variant-numeric:tabular-nums;font-weight:700;padding-top:2px}
+.ch b{display:block;font:600 18px/1.3 Fredoka,system-ui,sans-serif}
+.ch span.d{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.bird{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:42px;height:42px;border-radius:50%;border:8px solid}
+.bird b{font:600 18px Fredoka,system-ui,sans-serif}
+.bird em{font-style:normal;color:var(--acc);font-weight:700;font-size:14px;margin-left:8px}
+.bird p{margin:2px 0 0;color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:14px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Birds on a wire</h1>
+<p class="sub">A 28-second motion study, version 3. Five birds with their own personalities, a firefly hunt, and a cat that ruins everything. Try it at ¼ speed to catch the small tricks.</p>
+
+<div class="stage">
+<svg id="sc" viewBox="0 0 1280 720" role="img" aria-label="Animated scene: five birds on a wire over a city at sunset">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".55"/><stop id="s2" offset="1"/></linearGradient>
+<radialGradient id="ff"><stop offset="0" stop-color="#fff3a8"/><stop offset=".35" stop-color="#ffe066" stop-opacity=".8"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle id="sun" cx="900" cy="440" r="80"/>
+<g id="far"></g>
+<g id="cat" fill="#120a18" transform="translate(200 760)">
+<g id="ears"><polygon points="-62,-20 -50,-96 -8,-50"/><polygon points="62,-20 50,-96 8,-50"/></g>
+<ellipse cx="0" cy="110" rx="100" ry="80"/>
+<ellipse cx="0" cy="0" rx="72" ry="58"/>
+<ellipse class="ce" cx="-26" cy="-6" rx="14" ry="11" fill="#ffd24a"/>
+<ellipse class="ce" cx="26" cy="-6" rx="14" ry="11" fill="#ffd24a"/>
+<ellipse id="pl" cx="-26" cy="-6" rx="3.5" ry="9"/>
+<ellipse id="pr" cx="26" cy="-6" rx="3.5" ry="9"/>
+</g>
+<g id="near"></g>
+<g fill="#160c20"><rect x="53" y="318" width="14" height="402" rx="3"/><rect x="1219" y="318" width="14" height="402" rx="3"/><rect x="28" y="326" width="64" height="8" rx="3"/><rect x="1194" y="326" width="64" height="8" rx="3"/></g>
+<path id="wire" fill="none" stroke="#160c20" stroke-width="3"/>
+<g id="birds"></g>
+<g id="bug"><circle r="22" fill="url(#ff)" id="bgl"/><ellipse id="bw1" cx="-3" cy="-4" rx="5" ry="3" fill="#fff" opacity=".6"/><ellipse id="bw2" cx="3" cy="-4" rx="5" ry="3" fill="#fff" opacity=".6"/><circle r="3.5" fill="#fff8d0"/></g>
+<g id="spk"><circle id="ring" fill="none" stroke="#ffe98a" stroke-width="3"/></g>
+<g id="zz" font-family="Fredoka,sans-serif" font-weight="600" fill="#f7ecdf"><text>z</text><text>z</text><text>z</text></g>
+<rect id="fade" width="1280" height="720" fill="#0b0712" opacity="1"/>
+</svg>
+</div>
+
+<div class="bar">
+<button id="play">Pause</button>
+<button id="replay">Replay</button>
+<div class="seg" role="group" aria-label="Playback speed"><button data-s="1" class="on">1×</button><button data-s=".5">½×</button><button data-s=".25">¼×</button></div>
+<div class="scrub"><input type="range" id="scrub" min="0" max="28" step=".05" value="0" aria-label="Scrub through the animation"><span class="time" id="time">0.0 / 28 s</span></div>
+<label class="wind">Wind <input type="range" id="wind" min="0" max="10" step="1" value="4"></label>
+</div>
+
+<div class="cols">
+<section>
+<h2>Director's notes</h2>
+<p class="hint">Click a chapter to jump there. Each one shows a different motion trick.</p>
+<ol id="chs"></ol>
+</section>
+<section>
+<h2>The cast</h2>
+<p class="hint">Same body shape for all five. Personality comes from timing alone.</p>
+<div id="cast"></div>
+</section>
+</div>
+
+<footer>Version 3 of a motion study made together with Claude: personalities, a world, a hunt, and an ending.</footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const L=28,DT=1/60,S=1.55,K=90,X0=60,X1=1226;
+const eo=t=>1-(1-t)**3,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,deg=r=>r*180/Math.PI;
+const f1=v=>v.toFixed(1),f3=v=>v.toFixed(3);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+const CH=[
+[0,'Settling in','Pudding dozes: a slow droop, then a sudden snap back up. Slow in, fast out reads as tired.'],
+[1.2,'Flick arrives','A fast flight, quick wingbeats and a big wobble on landing. Speed reads as nervous.'],
+[4,'Willow glides in','A few flaps, then wings held still. Holding a pose reads as calm and graceful.'],
+[7.5,'Brutus lands','Slow, heavy wingbeats and a deep dip in the wire. Weight comes from timing, not size. Flick gets shoved aside.'],
+[12,'The hunt','Pip locks onto a firefly. The head tracks it while the body stays still.'],
+[15,'Anticipation','Pip crouches before the leap. The wind-up tells you something is about to happen.'],
+[16.3,'The catch','A fast strike, then a slow, settled landing. Contrast makes the fast part feel faster.'],
+[19,'Trouble','A cat rises. Every bird freezes and stares. Stopping all motion is the loudest thing you can do.'],
+[20.9,'Scatter','Staggered takeoffs: nervous first, sleepy last. Offsets turn one event into five reactions.'],
+[22.5,'Empty wire','The wire keeps swinging after they leave. Follow-through for the whole scene.']];
+
+const CAST=[
+{n:'Pudding',k:'sleepy',c:{body:'#7a6a5c',belly:'#e0774a',wing:'#5a4a3e',fat:1.2},s:1.05,w:1.15,x:640,arr:-1,dir:1,sway:.8,look:[4,7],snap:.35,blink:[3,5],wob:.6,flee:21.95,fdur:1.9,flap:18,exit:[1450,-180],p1:[40,-150],crouch:.12,note:'Slow droops and a sudden snap awake. Last to notice anything.'},
+{n:'Flick',k:'nervous',c:{body:'#3f8fe0',belly:'#ffd36b',wing:'#1f5fa8',fat:1},s:.78,w:.7,x:420,hopTo:300,arr:1.2,dur:1.1,from:[-120,130],flap:32,dip:60,kick:4,dir:1,sway:1.2,look:[.25,.8],snap:.07,blink:[1,2.2],wob:1.6,flee:20.9,fdur:1.3,exit:[1460,-120],p1:[160,-60],crouch:.1,note:'Fast flaps, constant head flicks, lots of blinking. First to leave.'},
+{n:'Willow',k:'graceful',c:{body:'#b9a58c',belly:'#f3eadc',wing:'#8a7258',fat:.92},s:.9,w:.85,x:830,arr:4,dur:2.4,from:[1420,80],flap:16,dip:35,kick:2,glide:1,dir:-1,sway:1,look:[2,4],snap:.22,blink:[3,5],wob:.4,flee:21.05,fdur:1.7,exit:[1500,30],p1:[180,-40],crouch:.15,note:'Glides in on still wings. Long holds, gentle sway.'},
+{n:'Brutus',k:'heavy',c:{body:'#5a4fc0',belly:'#b4acf0',wing:'#3a3290',fat:1.15},s:1.25,w:1.5,x:490,arr:7.5,dur:2,from:[-170,60],flap:11,dip:25,kick:7,dir:1,sway:.6,look:[2.5,4],snap:.2,blink:[3,6],wob:.5,flee:21.3,fdur:2.2,exit:[1500,80],p1:[220,20],crouch:.4,note:'Slow wingbeats and a deep dip in the wire. Needs a long wind-up to take off.'},
+{n:'Pip',k:'hunter',c:{body:'#c2456f',belly:'#f7c3d4',wing:'#8a2a4e',fat:1},s:.8,w:.75,x:1010,arr:10.5,dur:1.5,from:[1420,150],flap:26,dip:55,kick:4,dir:-1,sway:.9,look:[.9,1.8],snap:.1,blink:[2,4],wob:.8,flee:21.2,fdur:1.4,exit:[1480,-80],p1:[150,-80],crouch:.12,note:'Locks onto the firefly, crouches, and strikes.'}];
+
+$('chs').innerHTML=CH.map((c,i)=>'<li><button class="ch" data-i="'+i+'"><span class="t">'+c[0].toFixed(1)+'s</span><span><b>'+c[1]+'</b><span class="d">'+c[2]+'</span></span></button></li>').join('');
+$('cast').innerHTML=CAST.map(c=>'<div class="bird"><div class="dot" style="background:'+c.c.belly+';border-color:'+c.c.body+'"></div><div><b>'+c.n+'</b><em>'+c.k+'</em><p>'+c.note+'</p></div></div>').join('');
+
+const R0=rng(7);
+const stars=[];for(let i=0;i<50;i++)stars.push({e:el('circle',{cx:R0()*1280,cy:R0()*300,r:.8+R0()*1.6,fill:'#fff6e0'},$('stars')),o:.4+R0()*.6});
+let x=0;while(x<1280){const w=60+R0()*90,h=150+R0()*150;el('rect',{x,y:720-h,width:w+2,height:h},$('far'));x+=w}
+x=0;const wins=[];let first=true;
+while(x<1280){const w=first?330:90+R0()*130,top=first?600:540+R0()*110;first=false;
+ el('rect',{x,y:top,width:w+1,height:720-top,fill:'#1d1028'},$('near'));
+ for(let wx=x+14;wx<x+w-20;wx+=26)for(let yy=top+18;yy<705;yy+=30)if(R0()<.5)wins.push({e:el('rect',{x:wx,y:yy,width:10,height:14,rx:1.5,fill:'#ffcf7a',opacity:0},$('near')),on:2+R0()*24});
+ x+=w}
+const dots=[];for(let i=0;i<8;i++)dots.push(el('circle',{r:3,fill:'#ffe98a'},$('spk')));
+const zz=[...$('zz').children];
+
+function mk(c){const g=el('g',{},$('birds'));
+ const tail=el('g',{},g);el('polygon',{points:'-20,-36 -66,-16 -60,-6 -16,-26',fill:c.wing},tail);
+ const legs=el('g',{},g);for(const lx of[-6,6])el('line',{x1:lx,y1:-18,x2:lx,y2:0,stroke:'#d08a2a','stroke-width':3,'stroke-linecap':'round'},legs);
+ el('ellipse',{cx:0,cy:-38,rx:30*c.fat,ry:24*c.fat,fill:c.body},g);
+ el('ellipse',{cx:8,cy:-30,rx:19*c.fat,ry:15*c.fat,fill:c.belly},g);
+ const wing=el('g',{},g);el('ellipse',{cx:-8,cy:-40,rx:20,ry:12,fill:c.wing,transform:'rotate(-12 -8 -40)'},wing);
+ const head=el('g',{},g);el('circle',{cx:20,cy:-66,r:15,fill:c.body},head);
+ el('polygon',{points:'33,-69 47,-64 33,-59',fill:'#f2a33a'},head);
+ const white=el('circle',{cx:26,cy:-69,r:4.5,fill:'#fff'},head);
+ const eye=el('ellipse',{cx:27,cy:-69,rx:2.5,ry:2.5,fill:'#1a1020'},head);
+ const glow=el('circle',{cx:49,cy:-64,r:9,fill:'url(#ff)',opacity:0},head);
+ return{g,tail,legs,wing,head,white,eye,glow}}
+const DOM=CAST.map(c=>mk(c.c));
+
+const bugPos=t=>{const u=t-12;return{x:1320-95*u+30*Math.sin(2.1*u),y:170+50*Math.sin(1.7*u)+15*Math.sin(5*u)}};
+const CP=bugPos(16.3);
+function catY(t){let y=760;if(t>=19)y=lerp(760,590,eo(cl((t-19)/1.2,0,1)));if(t>=21.55&&t<22.25)y-=70*Math.sin(Math.PI*(t-21.55)/.7);if(t>=25.6)y=lerp(590,760,cl((t-25.6)/1.2,0,1)**2);return y}
+
+let T=0,B=[],R=rng(42),acc=0;
+const by=n=>B.find(b=>b.n===n);
+function reset(){T=0;R=rng(42);B=CAST.map((c,i)=>Object.assign({},c,DOM[i],{state:c.arr<0?'perch':'wait',anchor:c.x,active:c.arr<0?1:0,b:0,bv:0,dv:c.dir,X:c.arr<0?c.x:-300,Y:0,r:0,face:1,fF:1,fT:1,tilt:0,tF:0,tT:0,turn:1,sd:.1,nl:1+R()*2,nb:1+R()*3,bt:-9,lt:-20,ph:R()*6.28,pm:.85+R()*.4,st:0,wake:-99,beak:0,vis:1,cr:0,wa:0,tl:0,lg:1,jump:0,eb:1,lid:1,droop:0,k:.85,dove:0,launched:0}))}
+function wy(x){const u=(x-X0)/(X1-X0);let y=330+136*u*(1-u);for(const b of B){const a=(b.anchor-X0)/(X1-X0),G=u<a?u*(1-a):a*(1-u);y+=K*(b.w*b.active+b.b)*G}return y}
+const off=(b,kick)=>{b.active=0;b.b+=b.w;b.bv+=kick};
+const land=(b,x,kick)=>{b.anchor=x;b.active=1;b.b-=b.w;b.bv+=kick;b.lt=T;b.state='perch'};
+const look=(b,f,t,d)=>{b.fF=b.face;b.tF=b.tilt;b.fT=f;b.tT=t;b.turn=0;b.sd=d};
+const asleep=b=>b.n==='Pudding'&&T<21.5&&!(T>=b.wake&&T<b.wake+3.5);
+
+function focus(b){const sl=asleep(b);
+ if((b.state==='perch'||(b.state==='flee'&&!b.launched))&&T>=20.3&&!sl)return{x:200,y:catY(T)-6};
+ if(T>=12.3&&T<16.3){const g=bugPos(T);
+  if(b.n==='Pip'&&(b.state==='perch'||b.state==='leap'))return g;
+  if(b.n==='Flick'&&T>=13&&T<14.2&&b.state==='perch')return g;
+  if(b.n==='Willow'&&T>=14.4&&T<15.3&&b.state==='perch')return g}
+ const P=by('Pip');
+ if(b.n!=='Pip'&&!sl&&b.state==='perch'&&(P.state==='leap'||P.state==='back'))return{x:P.X,y:P.Y-60};
+ if(b.n==='Flick'&&(b.state==='hop'||(b.state==='perch'&&T>=9.6&&T<11))){const Bt=by('Brutus');return{x:Bt.X,y:Bt.Y-100}}
+ if(b.n==='Pudding'&&!sl&&b.state==='perch'&&T<b.wake+2){const Bt=by('Brutus');return{x:Bt.X,y:Bt.Y-100}}
+ if(b.state==='perch'&&!sl)for(const o of B)if(o!==b&&o.state==='in'&&(T-o.st)/o.dur>.4)return{x:o.X,y:o.Y-50};
+ return null}
+
+function upd(b,A){
+ b.bv+=(-60*b.b-1.5*b.bv)*DT;b.b+=b.bv*DT;
+ if(b.state==='wait'){if(T>=b.arr){b.state='in';b.st=T}else{b.vis=0;return}}
+ if(b.state==='gone'){b.vis=0;return}
+ b.vis=1;
+ let x=b.X,y=b.Y,r=0,wa=0,tl=0,cr=0,lg=1,jump=0,eb=1,lid=1,droop=0,k=.85;
+ const lt=T-b.lt,sl=asleep(b);
+ const w=2*Math.PI/(2.6*b.pm),sw=A*b.sway*Math.sin(w*T+b.ph),lag=A*b.sway*1.3*Math.sin(w*(T-.25)+b.ph);
+ if(b.state==='in'){const t=cl((T-b.st)/b.dur,0,1),e=eo(t),tx=b.anchor,ty=wy(tx);
+  x=lerp(b.from[0],tx,e);y=lerp(b.from[1],ty,e)+b.dip*Math.sin(Math.PI*Math.min(t*1.15,1));
+  lg=t>.7?1:.4;k=.4;
+  wa=t>=.75?20+50*(t-.75)/.25:(b.glide&&t>.3?55+4*Math.sin(T*6):20+48*Math.sin(T*b.flap));
+  r=t<.75?-4:-4-22*(t-.75)/.25;
+  if(t>=1){land(b,tx,b.kick);
+   if(b.n==='Brutus'){const F=by('Flick');if(F.state==='perch'){off(F,1);F.state='hop';F.st=T}by('Pudding').wake=T}}}
+ else if(b.state==='hop'){const t=cl((T-b.st)/.45,0,1);x=lerp(b.anchor,b.hopTo,eo(t));y=wy(x)-45*Math.sin(Math.PI*t);wa=40+30*Math.sin(T*30);lg=.6;r=-6;k=.5;if(t>=1)land(b,b.hopTo,3)}
+ else if(b.state==='perch'){x=b.anchor;y=wy(x);
+  const wob=12*b.wob*Math.exp(-2.5*lt)*Math.sin(11*lt);
+  r=(sw+wob+(b.n==='Flick'?.8*Math.sin(T*31):0))*b.dir;
+  tl=(lag-sw)*b.dir+30*Math.exp(-4*lt)*Math.cos(10*lt);
+  wa=lt<.35?70*(1-eo(lt/.35)):0;
+  if(b.n==='Pip'&&T>=15&&T<15.6)cr=eo((T-15)/.6);
+  if(sl){const q=(T+1)%3.8;droop=q<3.3?26*(q/3.3)**2:26*Math.max(0,1-(q-3.3)/.12);lid=q>.8&&q<3.3?.15:1}
+  const wk=T-b.wake;
+  if(b.n==='Pudding'&&wk>=0&&wk<.6){jump=-18*Math.sin(Math.PI*Math.min(1,wk/.3));eb=1.35}
+  if(b.n==='Pudding'&&T>=21.5){const q=T-21.5;jump=-22*Math.sin(Math.PI*Math.min(1,q/.3));eb=1.4}}
+ else if(b.state==='leap'){const t=cl((T-b.st)/.7,0,1),e=eo(t),gx=CP.x-b.dir*47*S*b.s,gy=CP.y+64*S*b.s;
+  x=lerp(b.p0[0],gx,e);y=lerp(b.p0[1],gy,e)-30*Math.sin(Math.PI*t);
+  wa=20+48*Math.sin(T*30);lg=.4;k=.3;r=cl(deg(Math.atan2(gy-b.p0[1],Math.abs(gx-b.p0[0]))),-40,40);
+  if(t>=1){b.state='back';b.st=T;b.beak=1;b.lp=[x,y];b.dir=Math.sign(b.anchor-x)||1}}
+ else if(b.state==='back'){const t=cl((T-b.st)/1.2,0,1),e=eo(t),ty=wy(b.anchor);
+  x=lerp(b.lp[0],b.anchor,e);y=lerp(b.lp[1],ty,e)-40*Math.sin(Math.PI*t);
+  lg=t>.7?1:.4;k=.4;wa=t>=.75?20+50*(t-.75)/.25:20+48*Math.sin(T*26);r=t<.75?-4:-4-22*(t-.75)/.25;
+  if(t>=1)land(b,b.anchor,4)}
+ else if(b.state==='flee'){const tc=T-b.st;
+  if(tc<b.crouch){x=b.anchor;y=wy(x);cr=eo(tc/b.crouch);if(b.n==='Pudding')eb=1.4}
+  else{if(!b.launched){b.launched=1;off(b,2);b.p0=[b.X,b.Y];b.dir=1}
+   const t=cl((tc-b.crouch)/b.fdur,0,1),e=t**1.6,P0=b.p0,P1=[P0[0]+b.p1[0],P0[1]+b.p1[1]],P2=b.exit;
+   x=(1-e)**2*P0[0]+2*(1-e)*e*P1[0]+e*e*P2[0];y=(1-e)**2*P0[1]+2*(1-e)*e*P1[1]+e*e*P2[1];
+   wa=20+48*Math.sin(T*b.flap*1.2);lg=.4;k=.4;r=-14+(b.n==='Pudding'?14*Math.sin(T*9):0);
+   if(b.n==='Pudding')eb=1.4;
+   if(t>=1)b.state='gone'}}
+ const hx=x+b.dv*S*b.s*20,hy=y-S*b.s*66,f=focus(b);
+ if(f){const fc=Math.sign(f.x-hx)*b.dir||1,tt=cl(deg(Math.atan2(f.y-hy,Math.abs(f.x-hx))),-40,40);
+  if(fc!==b.fT)look(b,fc,tt,b.snap);else{b.tT=tt;if(b.turn>=1)b.tilt+=(tt-b.tilt)*Math.min(1,DT*14)}
+  b.nl=T+.6}
+ else if(sl){if((b.fT!==1||b.tT!==0)&&b.turn>=1)look(b,1,0,.4)}
+ else if(b.state==='perch'&&T>b.nl){look(b,R()<.3?-b.fT:b.fT,Math.round(R()*36-18),b.snap);b.nl=T+lerp(b.look[0],b.look[1],R())}
+ else if(b.state!=='perch'&&(b.fT!==1||b.tT!==0)&&b.turn>=1)look(b,1,0,.1);
+ if(b.turn<1){b.turn=Math.min(1,b.turn+DT/b.sd);const e=eo(b.turn);b.face=lerp(b.fF,b.fT,e);b.tilt=lerp(b.tF,b.tT,e)}
+ if(b.state==='perch'&&!sl&&T>b.nb&&T<20.2){b.bt=T;b.nb=T+lerp(b.blink[0],b.blink[1],R())}
+ const bk=T-b.bt<.12?1-Math.sin((T-b.bt)/.12*Math.PI):1;
+ b.dv+=(b.dir-b.dv)*Math.min(1,DT*18);
+ Object.assign(b,{X:x,Y:y,r,wa,tl,cr,lg,jump,eb,lid:lid*bk,droop,k})}
+
+function step(){T+=DT;
+ const frz=T<20.2?1:Math.max(0,1-(T-20.2)/.2),A=+$('wind').value*frz;
+ const P=by('Pip');
+ if(P.state==='perch'&&T>=15.6&&!P.dove){P.dove=1;off(P,3);P.state='leap';P.st=T;P.p0=[P.X,P.Y]}
+ for(const b of B)if(b.state==='perch'&&T>=b.flee){b.state='flee';b.st=T}
+ for(const b of B)upd(b,A)}
+
+let play=!matchMedia('(prefers-reduced-motion: reduce)').matches,spd=1,last=null,drag=false;
+const chBtns=[...document.querySelectorAll('.ch')];
+
+function render(){const p=T/L;
+ $('s0').setAttribute('stop-color',mix('#3a3b8f','#0f132c',p));
+ $('s1').setAttribute('stop-color',mix('#f06e7e','#4a2a5e',p));
+ $('s2').setAttribute('stop-color',mix('#ffc07a','#a14a5a',p));
+ $('sun').setAttribute('cy',f1(440+p*240));$('sun').setAttribute('fill',mix('#ffd9a0','#ff8a5a',p));
+ const so=cl((p-.45)*2.5,0,1);for(const s of stars)s.e.setAttribute('opacity',f3(so*s.o));
+ $('far').setAttribute('fill',mix('#7a4470','#2a1c3c',p));
+ for(const w of wins)w.e.setAttribute('opacity',T>w.on?1:0);
+ let d='M'+X0+' '+f1(wy(X0));for(let i=1;i<=50;i++){const wx=X0+(X1-X0)*i/50;d+=' L'+f1(wx)+' '+f1(wy(wx))}$('wire').setAttribute('d',d);
+ $('cat').setAttribute('transform','translate(200 '+f1(catY(T))+')');
+ const px=T>20.3?cl((T-20.3)*4,0,5):0,py=T>21?-3:0;
+ $('pl').setAttribute('cx',-26+px);$('pr').setAttribute('cx',26+px);$('pl').setAttribute('cy',-6+py);$('pr').setAttribute('cy',-6+py);
+ const cb=T>=24.2&&T<24.35?.1:1;for(const e of document.querySelectorAll('.ce,#pl,#pr'))e.setAttribute('transform','translate(0 -6) scale(1 '+cb+') translate(0 6)');
+ $('ears').setAttribute('transform',T>=20.3&&T<20.5?'translate(0 -6)':'');
+ if(T>=12&&T<16.3){const g=bugPos(T);$('bug').setAttribute('visibility','visible');$('bug').setAttribute('transform','translate('+f1(g.x)+' '+f1(g.y)+')');
+  $('bgl').setAttribute('opacity',f3(.55+.45*Math.sin(T*9)));const fl=f3(.3+.7*Math.abs(Math.sin(T*40)));$('bw1').setAttribute('ry',3*fl);$('bw2').setAttribute('ry',3*fl)}
+ else $('bug').setAttribute('visibility','hidden');
+ if(T>=16.3&&T<16.8){const e=(T-16.3)/.5;$('spk').setAttribute('visibility','visible');$('ring').setAttribute('cx',CP.x);$('ring').setAttribute('cy',CP.y);$('ring').setAttribute('r',f1(8+50*e));$('spk').setAttribute('opacity',f3(1-e));
+  dots.forEach((c,i)=>{const a=i*Math.PI/4;c.setAttribute('cx',f1(CP.x+Math.cos(a)*(12+45*e)));c.setAttribute('cy',f1(CP.y+Math.sin(a)*(12+45*e)))})}
+ else $('spk').setAttribute('visibility','hidden');
+ for(const b of B){if(!b.vis){b.g.setAttribute('visibility','hidden');continue}b.g.setAttribute('visibility','visible');
+  const sx=(Math.abs(b.dv)<.05?.05*(Math.sign(b.dv)||1):b.dv)*S*b.s*(1+.12*b.cr),sy=S*b.s*(1-.2*b.cr);
+  b.g.setAttribute('transform','translate('+f1(b.X)+' '+f1(b.Y+b.jump)+') scale('+f3(sx)+' '+f3(sy)+') rotate('+f1(b.r)+')');
+  b.tail.setAttribute('transform','rotate('+f1(b.tl+25*b.cr)+' -18 -30)');
+  b.legs.setAttribute('transform','scale(1 '+b.lg+')');
+  const sg=Math.sign(b.face)||1,fs=Math.abs(b.face)<.05?.05*sg:b.face,hr=-b.r*b.k+b.tilt*sg+b.droop;
+  b.head.setAttribute('transform','translate(20 '+f1(-66+6*b.cr)+') rotate('+f1(hr)+') scale('+f3(fs)+' 1) translate(-20 66)');
+  b.wing.setAttribute('transform','rotate('+f1(b.wa)+' 4 -44)');
+  b.white.setAttribute('r',f1(4.5*b.eb));b.eye.setAttribute('rx',f1(2.5*b.eb));b.eye.setAttribute('ry',f1(Math.max(.3,2.5*b.eb*b.lid)));
+  b.glow.setAttribute('opacity',b.beak?f3(.6+.4*Math.sin(T*9)):0)}
+ const PB=by('Pudding'),zon=asleep(PB)&&PB.state==='perch';
+ zz.forEach((z,i)=>{if(!zon){z.setAttribute('opacity',0);return}const q=(T*.5+i/3)%1;
+  z.setAttribute('x',f1(PB.X+40+q*30));z.setAttribute('y',f1(PB.Y-S*PB.s*95-q*70));z.setAttribute('opacity',f3(Math.sin(q*Math.PI)*.9));z.setAttribute('font-size',f1(16+q*14))});
+ $('fade').setAttribute('opacity',f3(T<.6?1-T/.6:T>27.2?cl((T-27.2)/.8,0,1):0));
+ $('time').textContent=T.toFixed(1)+' / 28 s';
+ if(!drag)$('scrub').value=T.toFixed(2);
+ let ci=0;CH.forEach((c,i)=>{if(T>=c[0])ci=i});chBtns.forEach((b,i)=>b.classList.toggle('cur',i===ci))}
+
+function seek(t){reset();while(T<t)step();acc=0;render()}
+function loop(ts){if(last===null)last=ts;const d=Math.min((ts-last)/1000,.1);last=ts;
+ if(play){acc+=d*spd;while(acc>=DT){step();acc-=DT;if(T>=L)reset()}}
+ render();requestAnimationFrame(loop)}
+
+$('play').onclick=()=>{play=!play;$('play').textContent=play?'Pause':'Play'};
+$('replay').onclick=()=>{seek(0);play=true;$('play').textContent='Pause'};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{spd=+b.dataset.s;document.querySelectorAll('.seg button').forEach(o=>o.classList.toggle('on',o===b))});
+const sc=$('scrub');
+sc.addEventListener('pointerdown',()=>drag=true);
+addEventListener('pointerup',()=>drag=false);
+sc.addEventListener('input',()=>seek(+sc.value));
+chBtns.forEach(b=>b.onclick=()=>seek(CH[+b.dataset.i][0]+.01));
+
+reset();
+if(!play){$('play').textContent='Play';seek(13)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

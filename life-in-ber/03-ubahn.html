@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life in BER: U-Bahn</title>
+<meta name="claude:search" content="Episode three of Life in BER, a series of short animated Berlin loops. Inside a night U-Bahn train, passengers sway in sync while a tired Berliner sways off-beat, nods off on a stranger's shoulder as the train rides past the TV tower, wakes with a jolt at their station and squeezes out as the doors close on their hair scrunchie. The page is just the animation, like a video, in a flat, chunky cartoon style; click it to pause.">
+<style>
+html,body{margin:0;background:#0b0a0d}
+body{display:grid;place-items:center;min-height:100dvh}
+.stage{width:min(100vw,177.78dvh);aspect-ratio:16/9;cursor:pointer;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.o{stroke:#17151b;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.o2{stroke:#17151b;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.o3{stroke:#17151b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+text{font-family:"Rubik Mono One","Arial Black",system-ui,sans-serif}
+.sb text{font-family:Rubik,system-ui,sans-serif;font-weight:700}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="stage">
+<svg id="sc" viewBox="0 0 1280 720" role="img" aria-label="Animated scene: a Berliner falls asleep on a night U-Bahn and wakes at their stop">
+<defs>
+<pattern id="cow" patternUnits="userSpaceOnUse" width="70" height="80"><rect width="70" height="80" fill="#f7f4ee"/><g fill="#17151b"><path d="M6,6 q14,-6 22,4 q6,12 -6,16 q-14,4 -18,-6 q-4,-8 2,-14Z"/><path d="M44,30 q12,-4 18,6 q4,12 -8,14 q-10,2 -14,-8 q-2,-8 4,-12Z"/><path d="M10,52 q10,-2 14,6 q2,10 -8,10 q-10,0 -10,-8 q0,-6 4,-8Z"/><ellipse cx="58" cy="70" rx="7" ry="5"/></g></pattern><pattern id="leo" patternUnits="userSpaceOnUse" width="44" height="44"><rect width="44" height="44" fill="#e7bf78"/><g fill="none" stroke="#3a2614" stroke-width="3.5" stroke-linecap="round"><path d="M6,8 q5,-5 10,0 M8,14 q4,3 8,-1"/><path d="M26,22 q6,-4 11,1 M28,29 q5,3 9,-2"/><path d="M4,32 q5,-4 9,1 M6,38 q4,3 8,-1"/></g><g fill="#7a4a22"><ellipse cx="11" cy="11" rx="3" ry="2.4"/><ellipse cx="32" cy="25" rx="3" ry="2.4"/><ellipse cx="9" cy="35" rx="3" ry="2.4"/></g></pattern>
+<clipPath id="ec1"><ellipse cx="-26" cy="-440" rx="17" ry="15"/></clipPath>
+<clipPath id="ec2"><ellipse cx="26" cy="-440" rx="17" ry="15"/></clipPath>
+<clipPath id="ow"><rect x="60" y="140" width="320" height="190"/><rect x="420" y="140" width="320" height="190"/><rect x="1120" y="140" width="170" height="190"/><rect x="860" y="110" width="220" height="510"/></clipPath>
+<clipPath id="dc"><rect x="860" y="100" width="220" height="530"/></clipPath>
+<pattern id="tiles" patternUnits="userSpaceOnUse" y="100" width="140" height="400"><rect width="140" height="400" fill="#27304d"/><path d="M14 0 L60 0 L8 120 Z M70 140 L120 140 L60 300 Z" fill="#3a4568" opacity=".7"/><rect x="0" y="0" width="10" height="400" fill="#5d6680"/><rect y="130" width="140" height="6" fill="#5d6680"/><rect y="300" width="140" height="6" fill="#5d6680"/><g fill="#ffd86a" opacity=".8"><circle cx="40" cy="220" r="2.5"/><circle cx="95" cy="250" r="2"/><circle cx="110" cy="200" r="2.5"/></g></pattern>
+<pattern id="moq" patternUnits="userSpaceOnUse" width="60" height="60"><rect width="60" height="60" fill="#2b4a8a"/><circle cx="12" cy="14" r="5" fill="#f5c400"/><circle cx="40" cy="30" r="4" fill="#ff4f9a"/><rect x="24" y="46" width="12" height="5" rx="2" fill="#5bc0eb"/><circle cx="50" cy="8" r="3" fill="#fff"/></pattern>
+</defs>
+<g id="cam">
+<g clip-path="url(#ow)">
+<rect x="0" y="100" width="1280" height="540" fill="#121019"/>
+<g id="streaks" stroke="#f5c400" stroke-width="5" stroke-linecap="round"></g>
+<g id="city">
+<rect x="0" y="100" width="1280" height="540" fill="#1c2340"/>
+<g id="cstars" fill="#fff6e0"></g>
+<g id="far" fill="#2c3157"></g>
+<g id="tower">
+<g id="rays" display="none"></g>
+<g fill="#3a3f6a"><polygon points="-10,640 -5,150 5,150 10,640"/><rect x="-4" y="20" width="8" height="80"/><rect x="-14" y="158" width="28" height="10" rx="3"/></g>
+<circle id="sph" cx="0" cy="120" r="40" fill="#3a3f6a"/><g fill="#ff4a4a"><circle cx="0" cy="16" r="4"/><circle cx="-22" cy="112" r="3"/><circle cx="22" cy="112" r="3"/></g>
+<path display="none" d="M-40 120 H40 M-36 102 H36 M-36 138 H36 M0 80 V160 M-18 84 Q-28 120 -18 156 M18 84 Q28 120 18 156" stroke="#ff4f9a" stroke-width="3" fill="none" opacity=".8"/>
+<polygon display="none" id="glint" points="0,-22 5,-5 22,0 5,5 0,22 -5,5 -22,0 -5,-5" fill="#fff" transform="translate(16 104) scale(0)"/>
+</g>
+<g id="mid"></g>
+<g id="near" fill="#14121c"></g>
+</g>
+<g id="station">
+<rect id="swall" y="100" height="400" fill="url(#tiles)"/>
+<rect id="sfloor" y="500" height="140" fill="#8a8893"/>
+<rect id="sline" y="500" height="10" fill="#f5c400"/>
+<g id="spil" fill="#1f5fa8"></g>
+<g id="ssign"><rect x="-150" y="180" width="300" height="62" rx="8" fill="#1f5fa8" class="o2"/><text x="0" y="222" text-anchor="middle" font-size="24" fill="#fff">WARSCHAUER STR</text></g>
+<g id="sbench"><rect x="-60" y="440" width="120" height="16" rx="4" fill="#c06a3a" class="o3"/><rect x="-50" y="456" width="10" height="44" fill="#3a3550"/><rect x="40" y="456" width="10" height="44" fill="#3a3550"/></g>
+</g>
+<rect id="flash" x="0" y="100" width="1280" height="540" fill="#fff" opacity="0"/>
+</g>
+
+<path fill-rule="evenodd" fill="#efe7d6" d="M0,100 H1280 V640 H0 Z M60,140 H380 V330 H60 Z M420,140 H740 V330 H420 Z M1120,140 H1290 V330 H1120 Z M860,110 H1080 V620 H860 Z"/>
+<g fill="none" stroke="#c9bfa9" stroke-width="10"><rect x="60" y="140" width="320" height="190" rx="14"/><rect x="420" y="140" width="320" height="190" rx="14"/><rect x="1120" y="140" width="180" height="190" rx="14"/></g>
+<g fill="none" class="o3"><rect x="55" y="135" width="330" height="200" rx="16"/><rect x="415" y="135" width="330" height="200" rx="16"/><rect x="1115" y="135" width="190" height="200" rx="16"/></g>
+<rect x="0" y="0" width="1280" height="100" fill="#e2d9c6"/>
+<rect x="0" y="96" width="1280" height="8" fill="#c9bfa9"/>
+<rect x="80" y="30" width="700" height="18" rx="9" fill="#fffbe8"/><rect x="1110" y="30" width="160" height="18" rx="9" fill="#fffbe8"/>
+<g transform="translate(830 66)"><circle r="18" fill="#c9bfa9" class="o3"/><path d="M-9 -4 H9 M-9 2 H9 M-6 8 H6" stroke="#17151b" stroke-width="2"/></g>
+<rect x="0" y="102" width="850" height="12" rx="6" fill="#f5c400" class="o3"/>
+<rect x="40" y="350" width="790" height="170" rx="18" fill="url(#moq)" class="o2"/>
+
+<g id="H">
+
+<g id="Hu"><rect x="188" y="365" width="88" height="125" rx="30" fill="#3f8a5c" class="o2"/>
+<g id="Hh"><circle cx="232" cy="325" r="34" fill="#8d5a3b" class="o2"/><path d="M200,318 q4,-36 32,-38 q30,2 32,38 q-14,-16 -32,-16 q-18,0 -32,16Z" fill="#1c1410"/><path d="M196,326 Q232,268 268,326" stroke="#d8432f" stroke-width="8" fill="none"/><ellipse cx="198" cy="330" rx="9" ry="15" fill="#d8432f" class="o3"/><ellipse cx="266" cy="330" rx="9" ry="15" fill="#d8432f" class="o3"/><path d="M220,326 q6,4 12,0 M240,326 q6,4 12,0 M226,342 q10,8 20,0" stroke="#17151b" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+</g>
+<g id="R">
+
+<g id="Ru"><rect x="618" y="365" width="88" height="125" rx="30" fill="#8c8c9a" class="o2"/>
+<g id="Rh"><circle cx="662" cy="325" r="32" fill="#f1c9a5" class="o2"/><circle cx="640" cy="298" r="15" fill="#c9c9d1" class="o3"/><path d="M630,320 q2,-28 32,-30 q30,2 32,30 q-16,-12 -32,-12 q-16,0 -32,12Z" fill="#c9c9d1"/><circle cx="654" cy="328" r="10" fill="none" class="o3"/><circle cx="680" cy="328" r="10" fill="none" class="o3"/><circle id="Rp1" cx="654" cy="330" r="3.5" fill="#17151b"/><circle id="Rp2" cx="680" cy="330" r="3.5" fill="#17151b"/><path id="Rb" d="M646,312 h14 M672,312 h14" stroke="#7a7a86" stroke-width="3" stroke-linecap="round"/><path id="Rm" d="M660,346 h14" stroke="#17151b" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="664" y="402" width="44" height="54" rx="4" fill="#c0392b" class="o3"/><circle cx="662" cy="440" r="11" fill="#f1c9a5" class="o3"/></g>
+</g>
+<rect x="844" y="104" width="12" height="516" rx="6" fill="#f5c400" class="o3"/>
+<rect x="24" y="104" width="12" height="516" rx="6" fill="#f5c400" class="o3"/>
+<rect x="0" y="620" width="1280" height="100" fill="#6b6a72"/>
+<g fill="#5d5c64"><circle cx="40" cy="660" r="5"/><circle cx="140" cy="690" r="5"/><circle cx="260" cy="650" r="5"/><circle cx="420" cy="690" r="5"/><circle cx="560" cy="660" r="5"/><circle cx="720" cy="690" r="5"/><circle cx="900" cy="660" r="5"/><circle cx="1060" cy="690" r="5"/><circle cx="1200" cy="660" r="5"/></g>
+<rect x="40" y="518" width="790" height="28" rx="10" fill="#2b4a8a" class="o2"/>
+<rect x="40" y="546" width="790" height="74" fill="#c9bfa9"/>
+<line x1="0" y1="620" x2="1280" y2="620" class="o3"/>
+<g id="Hl"><rect x="198" y="470" width="110" height="34" rx="14" fill="#2c2f3a" class="o3"/><rect x="282" y="490" width="26" height="128" rx="12" fill="#2c2f3a" class="o3"/><ellipse id="Hshoe" cx="302" cy="616" rx="24" ry="11" fill="#e9e4dc" class="o3"/></g><g><rect x="628" y="470" width="110" height="34" rx="14" fill="#4a3f5c" class="o3"/><rect x="712" y="490" width="26" height="128" rx="12" fill="#4a3f5c" class="o3"/><ellipse cx="732" cy="616" rx="24" ry="11" fill="#7a3b2e" class="o3"/></g>
+<g id="S">
+<rect x="780" y="480" width="22" height="140" rx="10" fill="#2c2f3a" class="o3"/><rect x="806" y="480" width="22" height="140" rx="10" fill="#2c2f3a" class="o3"/>
+<rect x="766" y="330" width="76" height="170" rx="26" fill="#2f8f8a" class="o2"/>
+<path d="M830,350 L834,150" stroke="#2f8f8a" stroke-width="20" stroke-linecap="round"/><circle cx="834" cy="146" r="11" fill="#e2a67e" class="o3"/>
+<path d="M834,108 V128 M822,128 h24 v24 h-24 Z" stroke="#17151b" stroke-width="4" fill="none"/>
+<circle cx="804" cy="292" r="28" fill="#e2a67e" class="o2"/><path d="M778,288 q-6,-34 26,-36 q30,0 28,30 q-10,-10 -26,-8 q-14,2 -28,14Z" fill="#6b3b1f"/><circle cx="812" cy="298" r="3" fill="#17151b"/>
+<path d="M790,350 L782,420" stroke="#2f8f8a" stroke-width="18" stroke-linecap="round"/><rect x="772" y="414" width="18" height="28" rx="4" fill="#5bc0eb" class="o3"/>
+</g>
+
+<g id="outer" clip-path="url(#dc)"></g>
+<g clip-path="url(#dc)" id="leaves">
+<g id="lf"><rect x="860" y="110" width="110" height="510" fill="#e8c21a" class="o2"/><rect x="874" y="140" width="82" height="300" rx="10" fill="#1a1a24" fill-opacity=".35" class="o3"/><rect x="900" y="470" width="30" height="40" rx="6" fill="#2f8f8a" class="o3"/></g>
+<g id="rf"><rect x="970" y="110" width="110" height="510" fill="#e8c21a" class="o2"/><rect x="984" y="140" width="82" height="300" rx="10" fill="#1a1a24" fill-opacity=".35" class="o3"/></g>
+</g>
+<rect x="854" y="104" width="232" height="10" fill="#c9bfa9" class="o3"/>
+<g id="inner">
+<g id="wrapper"><path d="M-12,-10 L10,-12 L14,8 L-10,12 Z" fill="#f5f1e8" class="o3"/><rect x="-12" y="-4" width="24" height="5" fill="#d8432f"/></g>
+<g id="board">
+<circle cx="-45" cy="-9" r="9" fill="#f2f2f2" class="o3"/><circle cx="45" cy="-9" r="9" fill="#f2f2f2" class="o3"/>
+<rect x="-50" y="-17" width="100" height="6" fill="#8a8f96"/>
+<path d="M-56,-22 H56 Q68,-22 72,-32 L74,-28 Q70,-14 56,-14 H-56 Q-70,-14 -74,-28 L-72,-32 Q-68,-22 -56,-22 Z" fill="#d62828" class="o3"/>
+</g>
+<g id="chr">
+<g id="armL"><rect x="-26" y="0" width="52" height="140" rx="26" fill="#3f9a55" class="o"/><path d="M-24,46 Q0,54 24,46 M-24,92 Q0,100 24,92" stroke="#2b7340" stroke-width="4" fill="none"/><circle cy="150" r="22" fill="#d8b67e" class="o"/></g>
+<g id="stand"><g id="legB"><rect x="-44" y="-160" width="38" height="160" rx="16" fill="#4f73a8" class="o"/><g><rect x="-46" y="-70" width="40" height="58" rx="8" fill="#1c1a1f" class="o3"/><path d="M-30,-60 h14 M-30,-48 h14 M-30,-36 h14" stroke="#77727c" stroke-width="3" stroke-linecap="round"/><ellipse cx="-18" cy="-14" rx="36" ry="16" fill="#1c1a1f" class="o"/><rect x="-54" y="-6" width="74" height="11" rx="4" fill="#2b2830" class="o3"/><line x1="-50" y1="-5" x2="16" y2="-5" stroke="#e8c21a" stroke-width="3" stroke-dasharray="4 3"/></g></g>
+<g id="legF"><rect x="6" y="-160" width="38" height="160" rx="16" fill="#4f73a8" class="o"/><g><rect x="4" y="-70" width="40" height="58" rx="8" fill="#1c1a1f" class="o3"/><path d="M20,-60 h14 M20,-48 h14 M20,-36 h14" stroke="#77727c" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="-14" rx="36" ry="16" fill="#1c1a1f" class="o"/><rect x="-4" y="-6" width="74" height="11" rx="4" fill="#2b2830" class="o3"/><line x1="0" y1="-5" x2="66" y2="-5" stroke="#e8c21a" stroke-width="3" stroke-dasharray="4 3"/></g></g></g>
+<g id="sit"><rect x="-40" y="-178" width="190" height="40" rx="18" fill="#4f73a8" class="o"/><rect x="112" y="-170" width="40" height="250" rx="18" fill="#4f73a8" class="o"/><g><rect x="112" y="10" width="40" height="58" rx="8" fill="#1c1a1f" class="o3"/><path d="M128,20 h14 M128,32 h14 M128,44 h14" stroke="#77727c" stroke-width="3" stroke-linecap="round"/><ellipse cx="140" cy="66" rx="36" ry="16" fill="#1c1a1f" class="o"/><rect x="104" y="74" width="74" height="11" rx="4" fill="#2b2830" class="o3"/><line x1="108" y1="75" x2="174" y2="75" stroke="#e8c21a" stroke-width="3" stroke-dasharray="4 3"/></g>
+<rect x="-20" y="-150" width="180" height="40" rx="18" fill="#4f73a8" class="o"/><rect x="132" y="-140" width="40" height="230" rx="18" fill="#4f73a8" class="o"/><g><rect x="132" y="18" width="40" height="58" rx="8" fill="#1c1a1f" class="o3"/><path d="M148,28 h14 M148,40 h14 M148,52 h14" stroke="#77727c" stroke-width="3" stroke-linecap="round"/><ellipse cx="160" cy="74" rx="36" ry="16" fill="#1c1a1f" class="o"/><rect x="124" y="82" width="74" height="11" rx="4" fill="#2b2830" class="o3"/><line x1="128" y1="83" x2="194" y2="83" stroke="#e8c21a" stroke-width="3" stroke-dasharray="4 3"/></g></g>
+<g id="up">
+<ellipse cx="-12" cy="-378" rx="96" ry="58" fill="#3f9a55" class="o"/>
+<path d="M-118,-150 Q-132,-366 -60,-386 L60,-386 Q132,-366 118,-150 Z" fill="#3f9a55" class="o"/>
+<rect x="-114" y="-174" width="228" height="32" rx="12" fill="#2b7340" class="o"/><path d="M-38,-384 L-70,-300 L-46,-262 L-44,-168 L-30,-168 L-28,-330 Z M38,-384 L70,-300 L46,-262 L44,-168 L30,-168 L28,-330 Z" display="none" fill="#4e321c" class="o3"/><path d="M-110,-330 Q0,-314 110,-330 M-113,-280 Q0,-264 113,-280 M-115,-228 Q0,-212 115,-228" stroke="#2b7340" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0,-372 V-174" stroke="#2b7340" stroke-width="4"/><rect x="-5" y="-372" width="10" height="16" rx="3" fill="#c9ccd2" class="o3"/>
+
+<path display="none" d="M-18,-372 L-22,-318 M18,-372 L22,-318" stroke="#e9e4dc" stroke-width="5" stroke-linecap="round"/>
+<g display="none"><path d="M10,-300 q20,-14 34,0 q14,16 -4,26 q-8,14 -22,4 q-20,2 -8,-30Z" fill="#f4efe4"/><circle cx="40" cy="-262" r="7" fill="#d62828"/><circle cx="16" cy="-248" r="5" fill="#f4efe4"/></g>
+
+<g id="tote" display="none"><rect x="-168" y="-252" width="92" height="112" rx="8" fill="#efe6d2" class="o"/><text x="-122" y="-186" text-anchor="middle" font-size="22" fill="#17151b">BER</text></g>
+<g id="head">
+<path d="M-78,-470 Q-84,-552 0,-546 Q84,-552 78,-470 L60,-430 L-60,-430 Z" fill="#2b1a12"/><path d="M-80,-486 Q-98,-404 -100,-344 Q-104,-320 -84,-328 Q-72,-318 -62,-338 Q-56,-372 -54,-410 Z" fill="#2b1a12" class="o3"/><path d="M80,-486 Q98,-404 100,-344 Q104,-320 84,-328 Q72,-318 62,-338 Q56,-372 54,-410 Z" fill="#2b1a12" class="o3"/><rect x="-18" y="-400" width="36" height="34" fill="#c39a5f"/>
+<circle cx="0" cy="-450" r="72" fill="#d8b67e" class="o"/>
+<path d="M-74,-452 Q-76,-530 0,-528 Q76,-530 74,-452 Q66,-500 6,-506 L0,-494 L-6,-506 Q-66,-500 -74,-452 Z" fill="#2b1a12"/><g stroke="#17151b" stroke-width="4" stroke-linecap="round"><path d="M-42,-450 l-8,-7 M-38,-455 l-4,-9 M42,-450 l8,-7 M38,-455 l4,-9"/></g>
+<ellipse cx="-26" cy="-440" rx="17" ry="15" fill="#fff"/><ellipse cx="26" cy="-440" rx="17" ry="15" fill="#fff"/>
+<circle id="p1" cx="-22" cy="-438" r="9" fill="#4a2a16" stroke="#17151b" stroke-width="3"/><circle id="p2" cx="30" cy="-438" r="9" fill="#4a2a16" stroke="#17151b" stroke-width="3"/>
+<rect id="l1" x="-45" y="-456" width="38" height="0" fill="#c9a066" clip-path="url(#ec1)"/>
+<rect id="l2" x="7" y="-456" width="38" height="0" fill="#c9a066" clip-path="url(#ec2)"/>
+<ellipse cx="-26" cy="-440" rx="17" ry="15" fill="none" class="o2"/><ellipse cx="26" cy="-440" rx="17" ry="15" fill="none" class="o2"/><path d="M-43,-444 l-10,-7 M43,-444 l10,-7" stroke="#17151b" stroke-width="5" stroke-linecap="round"/><path d="M-44,-466 q18,-12 34,-3 M10,-469 q16,-9 34,3" stroke="#2b1a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+<path d="M4,-424 q7,8 -2,11" stroke="#b48a55" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path id="mth" d="M-14,-399 q15,11 30,0" stroke="#c8406e" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse id="yawn" cx="2" cy="-396" rx="14" ry="0" fill="#7a2e2e" class="o2"/>
+<ellipse id="drool" cx="18" cy="-378" rx="4" ry="6" fill="#bfe6ff" class="o3" opacity="0"/>
+<g id="beanie"><circle cx="0" cy="-556" r="30" fill="#2b1a12" class="o2"/><ellipse id="scr" cx="0" cy="-528" rx="24" ry="9" fill="#17151b" class="o3"/></g>
+</g>
+<rect x="-42" y="-384" width="84" height="22" rx="11" fill="#3f9a55" class="o3"/><g id="armR"><rect x="-26" y="0" width="52" height="140" rx="26" fill="#3f9a55" class="o"/><path d="M-24,46 Q0,54 24,46 M-24,92 Q0,100 24,92" stroke="#2b7340" stroke-width="4" fill="none"/><circle cy="150" r="22" fill="#d8b67e" class="o"/></g>
+</g>
+</g>
+</g>
+<g id="cap2" opacity="0"><ellipse rx="34" ry="13" fill="#17151b" class="o2"/><ellipse rx="18" ry="5" fill="#4a4550"/></g>
+<g id="zz" fill="#fff" stroke="#17151b" stroke-width="2.5" paint-order="stroke"><text>z</text><text>z</text><text>z</text></g>
+<text id="ex" text-anchor="middle" font-size="54" fill="#ffd23f" stroke="#17151b" stroke-width="3" paint-order="stroke" opacity="0">!!</text>
+<text id="pop" text-anchor="middle" font-size="30" fill="#ffd23f" stroke="#17151b" stroke-width="3" paint-order="stroke" opacity="0">plopp!</text>
+</g>
+<g id="sb1" class="sb" opacity="0"><rect x="0" y="0" width="400" height="54" rx="16" fill="#fff" class="o2"/><path d="M360,2 L392,-26 L380,2" fill="#fff" class="o2"/><rect x="356" y="-1" width="30" height="8" fill="#fff"/><text x="200" y="35" text-anchor="middle" font-size="20" fill="#17151b">Nächste Station: Warschauer Straße</text></g>
+<g id="sb2" class="sb" opacity="0"><rect x="0" y="0" width="270" height="54" rx="16" fill="#fff" class="o2"/><path d="M30,2 L10,-26 L60,2" fill="#fff" class="o2"/><rect x="26" y="-1" width="38" height="8" fill="#fff"/><text x="135" y="35" text-anchor="middle" font-size="20" fill="#17151b">Zurückbleiben, bitte!</text></g>
+<rect id="fade" width="1280" height="720" fill="#0b0a0d" opacity="0"/>
+</svg>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const L=16,CH=.5,rad=a=>a*Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const E={io:t=>t<.5?4*t*t*t:1-((2-2*t)**3)/2,eo:t=>1-(1-t)**3,ei:t=>t*t*t,lin:t=>t,back:t=>1+2.70158*((t-1)**3)+1.70158*((t-1)**2)};
+const f1=v=>v.toFixed(1),f3=v=>v.toFixed(3);
+const bump=(t,c,w)=>{const d=Math.abs(t-c)/w;return d<1?1-d*d:0};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const STORY=location.hash==='#story';
+
+const TR={
+lean:[[0,0],[5.9,0],[6.2,18,'ei'],[6.4,14,'eo'],[6.9,14],[7.1,26],[7.3,24],[10.15,24],[10.25,-6,'eo'],[10.4,0],[16,0]],
+head:[[0,0],[3.4,0],[3.6,-8],[4,0],[4.6,14],[4.75,-2,'eo'],[5.3,16],[5.45,-2,'eo'],[5.9,10],[6.2,18],[10.15,18],[10.25,-8,'eo'],[10.4,0],[16,0]],
+lid:[[0,.4],[3.4,.6],[3.6,1],[4,.6],[4.6,.95],[4.75,.2,'snap'],[5.3,.95],[5.45,.2,'snap'],[5.9,1],[10.15,1],[10.2,0,'snap'],[16,0]],
+mouth:[[0,0],[3.4,0],[3.6,1.2],[3.9,1.2],[4,0],[6.5,0],[6.7,.3],[10.1,.3],[10.15,0],[16,0]],
+armR:[[0,-50],[1.2,-50],[1.5,10],[1.8,25],[2.1,-20],[10.2,-20],[10.25,-140,'eo'],[10.5,-30],[16,-30]],
+armL:[[0,-25],[10.2,-25],[10.25,-150,'eo'],[10.5,-40],[10.65,-30],[16,-30]],
+bx:[[0,470],[10.7,470],[11.6,965,'ei'],[11.9,1010],[12.5,1320,'lin'],[16,1320]],
+door:[[0,0],[10.3,0],[10.6,1,'eo'],[11.75,1],[12.05,.07,'ei'],[12.75,.07],[12.85,0,'ei'],[16,0]]};
+function v(n,t){const k=TR[n];if(t<=k[0][0])return k[0][1];
+ for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],e=b[2]||'io';if(e==='snap')return a[1];return a[1]+(b[1]-a[1])*E[e]((t-a[0])/(b[0]-a[0]))}
+ return k[k.length-1][1]}
+
+const VK=[[0,1],[9,1],[10.2,0],[12.9,0],[14.5,1],[16,1]],CUM=[0];for(let i=1;i<VK.length;i++)CUM.push(CUM[i-1]+(VK[i][0]-VK[i-1][0])*(VK[i][1]+VK[i-1][1])/2);
+const V=900;
+function dist(t){for(let i=1;i<VK.length;i++)if(t<=VK[i][0]){const a=VK[i-1],b=VK[i],u=t-a[0],sl=(b[1]-a[1])/(b[0]-a[0]);return V*(CUM[i-1]+a[1]*u+sl*u*u/2)}return V*CUM[CUM.length-1]}
+const S0=dist(10.2),SX=580;
+const sx=t=>SX-(dist(t)-S0);
+const A=1280-sx(8.9),WT=sx(8.9)-sx(15.3);
+
+const R0=rng(5);
+for(let i=0;i<7;i++)el('line',{},$('streaks'));
+for(let i=0;i<40;i++)el('circle',{cx:R0()*1280,cy:110+R0()*170,r:1+R0()*1.5},$('cstars'));
+for(let j=0;j<2;j++){let x=0;while(x<1400){const w=60+R0()*90,h=70+R0()*110;el('rect',{x:j*1400+x,y:330-h,width:w+1,height:h+320},$('far'));x+=w}}
+const midG=$('mid');for(let j=0;j<3;j++){let x=0;while(x<900){const w=80+R0()*90,h=120+R0()*120,g=el('g',{},midG);el('rect',{x:j*900+x,y:420-h,width:w+1,height:h+220,fill:'#3a3f6a'},g);for(let wy=430-h;wy<400;wy+=26)for(let wx=x+10;wx<x+w-14;wx+=22)if(R0()<.4)el('rect',{x:j*900+wx,y:wy,width:10,height:12,fill:'#ffd86a'},g);x+=w}}
+for(let i=0;i<10;i++){el('rect',{y:280,width:22,height:360},$('near'))}
+const nearRail=el('rect',{x:0,y:296,width:1280,height:12,fill:'#14121c'},$('near'));
+for(let i=0;i<10;i++)el('polygon',{points:'0,0 900,-40 900,40',fill:['#ff4f9a','#5bc0eb','#ffd54a','#ffffff'][i%4],opacity:.28},$('rays'));
+for(let i=0;i<14;i++){const g=el('g',{},$('spil'));el('rect',{x:-16,y:100,width:32,height:400},g)}
+
+$('inner').appendChild($('board'));
+const bup=el('g',{},$('inner'));
+el('rect',{x:-19,y:-154,width:38,height:154,rx:19,fill:'#d62828',class:'o3'},bup);
+el('path',{d:'M-8,-140 V-14 M8,-140 V-14',stroke:'#a81e1e','stroke-width':3},bup);
+for(const y of[-124,-30]){el('rect',{x:-24,y:y-3,width:48,height:7,rx:3,fill:'#8a8f96',class:'o3'},bup);el('circle',{cx:-24,cy:y,r:7,fill:'#f2f2f2',class:'o3'},bup);el('circle',{cx:24,cy:y,r:7,fill:'#f2f2f2',class:'o3'},bup)}
+let T=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,spd=1,last=null,done=false,where='in';
+function render(){const t=T,d=dist(t),vel=(dist(t+.01)-d)/.01/V;
+ $('cam').setAttribute('transform','translate(0 '+f1(vel*(1.2*Math.sin(t*2*Math.PI*1.4)+(((t*1.1)%1)<.06?2.5:0)))+')');
+ [...$('streaks').children].forEach((l,i)=>{const x=((i*260-d*1.2)%1820+1820)%1820-300,y=150+i*70;l.setAttribute('x1',f1(x));l.setAttribute('x2',f1(x+140));l.setAttribute('y1',y);l.setAttribute('y2',y)});
+ const cityOn=t>=3&&t<10;$('city').setAttribute('display',cityOn?'inline':'none');
+ if(cityOn){const dc=d-dist(3);
+  $('far').setAttribute('transform','translate('+f1(-((dc*.1)%1400))+' 0)');
+  midG.setAttribute('transform','translate('+f1(-((dc*.45)%900))+' 0)');
+  [...$('near').children].forEach((r,i)=>{if(r===nearRail)return;r.setAttribute('x',f1(((i*220-dc)%2200+2200)%2200-100))});
+  const tx=1500-dc*.26;$('tower').setAttribute('transform','translate('+f1(tx)+' 0)');
+  [...$('rays').children].forEach((r,i)=>r.setAttribute('transform','translate(0 120) rotate('+f1(i*36+t*50)+')'));
+  $('glint').setAttribute('transform','translate(16 104) rotate('+f1(t*90)+') scale('+f3(bump(t%1.3,.65,.3)*1.4)+')')}
+ $('flash').setAttribute('opacity',f3(bump(t,3.05,.25)*.8));
+ const le=sx(t)+A,on=le<1300&&le+WT>-20;$('station').setAttribute('display',on?'inline':'none');
+ if(on){for(const id of['swall','sfloor','sline']){$(id).setAttribute('x',f1(le));$(id).setAttribute('width',f1(WT))}
+  const s=sx(t);$('ssign').setAttribute('transform','translate('+f1(s)+' 0)');$('sbench').setAttribute('transform','translate('+f1(s+330)+' 0)');
+  [...$('spil').children].forEach((g,i)=>{const x=s+(i-7)*360+180;g.setAttribute('transform','translate('+f1(x)+' 0)');g.setAttribute('visibility',x>le&&x<le+WT?'visible':'hidden')})}
+ const sw=2.5*Math.sin(2*Math.PI*t/1.4)*Math.max(vel,.15),lr=9*bump(t,10.05,.4)-8*bump(t,13.2,.4);
+ $('Hu').setAttribute('transform','rotate('+f1(sw+lr*.8)+' 232 490)');$('Hh').setAttribute('transform','rotate('+f1(6*Math.sin(t*2*Math.PI*2))+' 232 358)');
+ $('Hshoe').setAttribute('transform','rotate('+f1(-8*Math.max(0,Math.sin(t*2*Math.PI*2)))+' 290 616)');
+ const nudge=t>=6.2&&t<10.25,away=t>=6.6&&t<7.5?8:nudge?3:0,shrug=bump(t,7.55,.2)*-6;
+ $('Ru').setAttribute('transform','translate(0 '+f1(shrug)+') rotate('+f1(sw+lr*.8+away)+' 662 490)');
+ const look=t>=6.3&&t<10.3;$('Rp1').setAttribute('cx',look?650:656);$('Rp2').setAttribute('cx',look?676:682);$('Rp1').setAttribute('cy',look?334:330);$('Rp2').setAttribute('cy',look?334:330);
+ $('Rb').setAttribute('transform',t>=6.3&&t<6.9?'translate(0 -5)':'');$('Rm').setAttribute('d',t>=7.4&&t<10.2?'M658,348 q8,-4 16,0':t>=10.3&&t<11.5?'M656,344 q10,8 20,0':'M660,346 h14');
+ $('S').setAttribute('transform','rotate('+f1(sw*1.4+lr*1.6)+' 834 146)');
+ const dg=v('door',t);$('lf').setAttribute('transform','translate('+f1(-108*dg)+' 0)');$('rf').setAttribute('transform','translate('+f1(108*dg)+' 0)');
+ const want=t>=11.62?'out':'in';if(want!==where){where=want;const p=want==='out'?$('outer'):$('inner');p.appendChild($('chr'));p.appendChild($('board'))}
+ const seated=t<10.65,bx=v('bx',t);
+ let fy;if(t<10.6)fy=560;else if(t<10.75)fy=lerp(560,640,E.eo((t-10.6)/.15));else{fy=640-8*Math.abs(Math.sin(2*Math.PI*4*t));if(t>=11.62)fy-=10}
+ const sc=t>=11.62?.93:1,ls=seated?(-sw*1.2+lr*.8):0,ln=v('lean',t)+ls+(t>=10.75&&t<12.5?10:0);
+ $('chr').setAttribute('transform','translate('+f1(bx)+' '+f1(fy)+') scale('+f3(CH*sc)+')');
+ $('up').setAttribute('transform','rotate('+f1(ln)+' 0 -160)');
+ $('sit').setAttribute('visibility',seated?'visible':'hidden');$('stand').setAttribute('visibility',seated?'hidden':'visible');
+ const r=t>=10.75?34*Math.sin(2*Math.PI*4*t):0;$('legB').setAttribute('transform','rotate('+f1(r)+' -25 -160)');$('legF').setAttribute('transform','rotate('+f1(-r)+' 25 -160)');
+ const runA=t>=10.75&&t<12.5?30*Math.sin(2*Math.PI*4*t):0;
+ const aR=v('armR',t)+runA,aL=v('armL',t);
+ $('armR').setAttribute('transform','translate(80 -330) rotate('+f1(aR)+')');$('armL').setAttribute('transform','translate(-80 -330) rotate('+f1(aL)+')');
+ const snore=t>=6.5&&t<10.15?3*Math.sin(t*3):0;
+ $('head').setAttribute('transform','rotate('+f1(v('head',t)+snore+(t<1.2?3*Math.sin(t*14):0))+' 0 -380)');
+ let lid=v('lid',t);if([.8,2.4,11.2].some(x=>t>=x&&t<x+.1))lid=1;$('l1').setAttribute('height',f1(32*Math.pow(lid,2)));$('l2').setAttribute('height',f1(32*Math.pow(lid,2)));
+ const big=t>=10.2&&t<11;for(const [id,x] of [['p1',-22],['p2',30]]){$(id).setAttribute('r',big?6:9);$(id).setAttribute('cx',x+(t>=10.3&&t<10.7?-8:0));$(id).setAttribute('cy',t>=10.3&&t<10.7?-446:-438)}
+ let m=v('mouth',t);if(t<1.2)m=.3*Math.abs(Math.sin(t*14));$('yawn').setAttribute('ry',f1(14*m));$('mth').setAttribute('opacity',m>.05?0:1);
+ $('drool').setAttribute('opacity',t>=7.2&&t<10.15?1:0);$('drool').setAttribute('ry',f1(6+4*Math.max(0,Math.sin(t*1.5))));
+ const bvis=!(t>=11.95&&t<12.85);$('scr').setAttribute('visibility',bvis?'visible':'hidden');
+ const pose={cx:bx,fy,ln};
+ const loc=(x,y)=>{const a=rad(ln);const yy=y+160,X=x*Math.cos(a)-yy*Math.sin(a),Y=x*Math.sin(a)+yy*Math.cos(a)-160;return{x:bx+CH*sc*X,y:fy+CH*sc*Y}};
+ const hR=loc(80-150*Math.sin(rad(aR)),-330+150*Math.cos(rad(aR))),hL=loc(-80-150*Math.sin(rad(aL)),-330+150*Math.cos(rad(aL)));
+ const X0=540,BY=622;let ba=t<10.2?cl(Math.atan2(hR.x-X0,BY-hR.y)*180/Math.PI,-14,14):(t<10.6?7*Math.exp(-5*(t-10.2))*Math.sin(28*(t-10.2)):0);
+ $('board').setAttribute('visibility',t<10.6?'hidden':'visible');bup.setAttribute('visibility',t<10.6?'visible':'hidden');
+ if(t<10.6)bup.setAttribute('transform','translate('+X0+' '+BY+') rotate('+f1(ba)+')');
+ else{let bd;if(t<10.7){const u=(t-10.6)/.1;bd={x:lerp(X0,hL.x,u),y:lerp(BY-74,hL.y+10,u),r:lerp(-90,-60,u)}}else bd={x:hL.x,y:hL.y+10,r:-60};
+ $('board').setAttribute('transform','translate('+f1(bd.x)+' '+f1(bd.y)+') rotate('+f1(bd.r)+')')}
+ const tote=loc(60,-200);
+ if(t<1.5){$('wrapper').setAttribute('visibility','visible');const s=t<1.2?1:lerp(1,.5,(t-1.2)/.3);$('wrapper').setAttribute('transform','translate('+f1(hR.x)+' '+f1(hR.y)+') scale('+f3(s)+')')}
+ else if(t<1.85){const u=(t-1.5)/.35;$('wrapper').setAttribute('visibility','visible');$('wrapper').setAttribute('transform','translate('+f1(lerp(hR.x,tote.x,u))+' '+f1(lerp(hR.y,tote.y,u)-60*Math.sin(Math.PI*u))+') scale(.5) rotate('+f1(u*400)+')')}
+ else $('wrapper').setAttribute('visibility','hidden');
+ const hp=loc(0,-450);
+ [...$('zz').children].forEach((z,i)=>{if(!(t>=6.4&&t<10.15)){z.setAttribute('opacity',0);return}const q=(t*.5+i/3)%1;z.setAttribute('x',f1(hp.x+30+q*30));z.setAttribute('y',f1(hp.y-50-q*60));z.setAttribute('font-size',f1(16+q*14));z.setAttribute('opacity',f3(Math.sin(q*Math.PI)))});
+ if(t>=10.2&&t<10.9){const u=t-10.2;$('ex').setAttribute('opacity',1);$('ex').setAttribute('transform','translate('+f1(hp.x)+' '+f1(hp.y-80)+') scale('+f3(E.back(Math.min(1,u/.2)))+')')}else $('ex').setAttribute('opacity',0);
+ if(t>=11.95&&t<12.85){const u=t-11.95,wig=Math.sin(u*30)*4,zip=t>=12.75?E.ei((t-12.75)/.1):0;$('cap2').setAttribute('opacity',1);$('cap2').setAttribute('transform','translate('+f1(966+8*zip)+' '+f1(392)+') rotate('+f1(wig)+') scale('+f3(.55*(1-zip)+.01)+' .5)')}else $('cap2').setAttribute('opacity',0);
+ if(t>=12.82&&t<13.5){const u=t-12.82;$('pop').setAttribute('opacity',f3(u<.45?1:1-(u-.45)/.2));$('pop').setAttribute('transform','translate(1010 360) rotate(-8) scale('+f3(E.eo(Math.min(1,u/.15)))+')')}else $('pop').setAttribute('opacity',0);
+ const pop=(id,t0,t1,x,y,ax,ay)=>{const e=$(id);if(t>=t0&&t<t1){const u=t-t0,s=u<.15?E.eo(u/.15):t1-t<.15?(t1-t)/.15:1;e.setAttribute('opacity',1);e.setAttribute('transform','translate('+f1(x+ax)+' '+f1(y+ay)+') scale('+f3(s)+') translate('+(-ax)+' '+(-ay)+')')}else e.setAttribute('opacity',0)};
+ pop('sb1',8.2,9.5,440,112,392,-26);pop('sb2',11.45,12.5,840,112,10,-26);
+ $('fade').setAttribute('opacity',f3(t>L-.5?(t-(L-.5))/.5:t<.4?1-t/.4:0))}
+
+function loop(ts){if(last===null)last=ts;const d=Math.min((ts-last)/1000,.1);last=ts;
+ if(play){T+=d*spd;if(T>=L){if(STORY){T=L-.001;play=false;if(!done){done=true;try{parent.postMessage('ber-done','*')}catch(e){}}}else T-=L}}
+ render();requestAnimationFrame(loop)}
+$('sc').addEventListener('click',()=>{play=!play});
+window.berSeek=t=>{T=t;play=false};
+addEventListener('message',e=>{if(e.data==='ber-play'){T=0;done=false;play=true}});
+if(!play)T=6.8;
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
