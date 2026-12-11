@@ -11,7 +11,3 @@ A short animated series about one night in Berlin. Open `life-in-ber/00-full-fil
 3. `03-ubahn.html`: U-Bahn
 4. `04-queue.html`: The queue
 5. `05-sunrise.html`: Brücke
-
-## Other
-
-- `birds-on-a-wire.html`
